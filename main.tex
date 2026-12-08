@@ -1,0 +1,262 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+\newcommand{\Pois}{\mathrm{Poisson}}
+
+\title[Counts in the high-temperature one-dimensional jellium]{Poisson counts and rigidity on either side of the Debye length in the high-temperature one-dimensional jellium}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We consider the one-dimensional Coulomb gas with a uniform neutralising background: $N$ points in the interval $[0,N]$, pair interaction $-|x-y|$, and inverse temperature $\beta$. Let $m=\lceil\beta^{-1/2}\rceil$, which is of the order of the Debye length in these units. For windows of length $R$ placed at a uniformly chosen origin in the bulk, we show that the window configuration is close in total variation to a Poisson process when $R$ is small compared with $m$, and that the mean square deviation of the count from $R$ is at most a constant times $m$ for every $R$, with constants that do not depend on $\beta$, $N$ or $R$. In particular the counts are not Poissonian on windows much longer than $\beta^{-1/2}$. This confirms in dimension one, uniformly as $\beta\to0$, the expected picture in which the Debye length separates Poissonian from rigid behaviour. The main new ingredient is a bound on the free energy without logarithmic loss.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The model}
+Let $N\ge 1$ and $\beta>0$. A configuration is a vector $x=(x_1,\dots,x_N)\in[0,N]^N$. Write
+\[
+\nu_x=\sum_{i=1}^N\delta_{x_i}-\mathbf 1_{[0,N]}(t)\,dt,\qquad D_x(t)=\nu_x([0,t])\quad(0\le t\le N),
+\]
+so that $D_x(t)$ is the number of points in $[0,t]$ minus $t$, and $D_x(0^-)=D_x(N)=0$. With the one-dimensional Coulomb kernel $g(x)=-|x|$ the energy of the configuration is
+\[
+F(x)=\frac12\iint_{x\neq y} g(x-y)\,d\nu_x(x)\,d\nu_x(y).
+\]
+Let $B$ be the law of $N$ independent uniform points on $[0,N]$ and define the Gibbs measure
+\[
+P(dx)=\frac{1}{Z}\,e^{-\beta F(x)}\,B(dx),\qquad Z=\E_B\, e^{-\beta F}.
+\]
+This is the one-dimensional jellium (one-component plasma) on a segment, in microscopic units. It is the case $d=1$, $s=-1$, with uniform background on $[0,N]$, of the framework of Serfaty's lectures \cite{Ser24}: there $g(x)=\frac1s|x|^{-s}$, which is $-|x|$ for $s=-1$, the energy is that of \cite[Definition 5.9]{Ser24} and the measure that of \cite[Definition 5.10]{Ser24}.
+For $t\in[0,N-R]$ write $I_t=(t,t+R]$, let $C_t$ be the number of points in $I_t$, let $P_{I_t}$ be the law under $P$ of the configuration restricted to $I_t$, and let $\Pi_t$ be the law of a Poisson process of intensity one on $I_t$. Total variation distance is $\dtv(\mu,\nu)=\sup_E|\mu(E)-\nu(E)|$. The maps $t\mapsto\dtv(P_{I_t},\Pi_t)$ and $t\mapsto H(P_{I_t}\,|\,\Pi_t)$ are Borel: after translating $I_t$ to $(0,R]$, the law of the window configuration depends weakly continuously on $t$ because $P$ has a density, and both quantities are lower semicontinuous under weak convergence.
+
+\subsection*{What is known}
+Local laws for Coulomb gases at all temperatures were proved by Armstrong and Serfaty \cite{AS21} in dimension $d\ge2$, and are developed for Coulomb gases in every dimension $d\ge1$ in \cite[Chapter 8, Theorem 8.2]{Ser24}. The local law \cite[(8.0.1)]{Ser24} controls the exponential moments of the energy in a box of size $R$ once $R$ exceeds a minimal scale $\rho_\beta$ \cite[(8.0.2)]{Ser24}, which in $d=1$, $s=-1$ is of order $\beta^{-3/4}|\log\beta|^{1/2}$ as $\beta\to0$, by the formula \cite[(5.2.27)]{Ser24} for the constant $\chi(\beta)$. In \cite[\S8.1]{Ser24} Serfaty conjectures that this length scale is sharp, and in particular that local laws do not hold below $\rho_\beta$ because particle numbers behave in a Poissonian way below that scale. The heuristic behind the minimal scale \cite[\S7.2.1]{Ser24} stops the screening at length $\beta^{-1/2}$, which Serfaty identifies with the Debye screening length; the factor $\chi(\beta)$ comes from a free-energy lower bound that is not optimal for small $\beta$. Armstrong and Serfaty \cite[Section 1]{AS21} describe the same picture for $d\ge2$: the gas resembles a Poisson process below the scale $\beta^{-1/2}$ (in microscopic units) and is rigid above it.
+
+For the one-dimensional jellium at fixed $\beta$ there is an older exact theory. Baxter \cite{Bax63} computed the free energy, Kunz \cite{Kun74} wrote the model with a transfer operator and proved that it is crystalline at all temperatures, and Aizenman and Martin \cite{AM80} proved translation symmetry breaking. The fluctuations of the number of points in an interval stay bounded at every fixed temperature, by Lenard \cite{Len63} and Aizenman and Martin \cite{AM80}; Aizenman, Goldstein and Lebowitz \cite{AGL01} proved that bounded fluctuations force translation symmetry breaking for general one-dimensional point processes. Chafa\"i, Garc\'ia-Zelada and Jung \cite{CGJ22} study the edge and discuss Baxter's ordering identity; Flack, Majumdar and Schehr \cite{FMS22} computed the full counting statistics of the harmonically confined one-dimensional plasma at fixed coupling; the survey of Lewin \cite{Lew22} has a section on the one-dimensional Coulomb gas. These works treat fixed $\beta$. At high temperature, Lambert \cite{Lam21} proved that local statistics of Gibbs measures with general pair interactions converge to a Poisson process when $\beta N$ converges, at a fixed microscopic window; in the present units this is the corner $m\asymp N$ with $R$ fixed. The statements below are uniform in $\beta$, $N$ and $R$, which is what the minimal scale is about.
+
+\subsection*{Results}
+All constants $C,c$ below are absolute: they do not depend on $N$, $\beta$, $R$ or $t$.
+
+\begin{theorem}\label{thm:main}
+Let $0<\beta\le 1/16$, $m=\lceil\beta^{-1/2}\rceil$, $N\ge m$ and $0<R\le N/4$. Write $\langle f\rangle=\frac4N\int_{N/4}^{N/2}f(t)\,dt$ for the average over bulk origins. Then
+\begin{align}
+\langle \E_P (C_t-R)^2\rangle &\le C m, \label{eq:var}\\
+\langle \dtv(P_{I_t},\Pi_t)^2\rangle &\le C R\Big(\frac1m+\frac1N\Big). \label{eq:tv}
+\end{align}
+\end{theorem}
+
+The two bounds meet at $R\asymp m$. Below that scale the window looks like a Poisson process, and above it the count is much more concentrated than a Poisson count.
+
+\begin{corollary}\label{cor:dichotomy}
+In the setting of Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item $\langle \dtv(P_{I_t},\Pi_t)\rangle\le C(R/m)^{1/2}$;
+\item if $R\ge m$ then, writing $\mathcal L_P(C_t)$ for the law of $C_t$ under $P$, $\langle \dtv(\mathcal L_P(C_t),\Pois(R))\rangle\ge 1-C(m/R)^{1/4}$.
+\end{enumerate}
+\end{corollary}
+
+So, along any sequence with $R/m\to0$, the window configuration at a typical bulk origin converges in total variation to a Poisson process, and along any sequence with $R/m\to\infty$ the total variation distance between the law of the count at a typical bulk origin and $\Pois(R)$ tends to $1$, although $\langle|\E_PC_t-R|\rangle\le C\sqrt m$ by \eqref{eq:var}, which is small compared with $R$. The sequences may have $N$, $\beta$ and $R$ varying together. The proofs give \eqref{eq:var} with the constant $180$; the constants are far from optimal.
+
+\begin{remark}\label{rem:conj}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:dichotomy} confirm in $d=1$, for averaged origins and uniformly in $\beta$, the Debye-length picture of \cite[\S7.2.1]{Ser24} and \cite[Section 1]{AS21}: Poissonian below $\beta^{-1/2}$, rigid above it. In $d=1$, $s=-1$ one has $\chi(\beta)=1+\beta^{-1/2}|\log\beta|$ \cite[(5.2.27)]{Ser24}, so $\rho_\beta\asymp\beta^{-3/4}|\log\beta|^{1/2}$, and the counts are rigid on windows between $\beta^{-1/2}$ and $\rho_\beta$. For instance, with $\beta=1/N$ and $R=N^{5/8}$ one has $m\asymp N^{1/2}\ll R\ll\rho_\beta\asymp N^{3/4}(\log N)^{1/2}$, and \eqref{eq:var} gives $\langle\E_P(C_t-R)^2\rangle/R\le CN^{-1/8}$, while a Poisson count would give the value $1$. So the count part of the conjecture in \cite[\S8.1]{Ser24}, read with $\rho_\beta$ literally, does not hold in $d=1$; this already follows from Lemma~\ref{lem:field} and the energy bound of \cite[Corollary 5.19]{Ser24}, of order $N\chi(\beta)$, for windows longer than $\beta^{-1/2}|\log\beta|$. What Theorem~\ref{thm:main} adds is the bound without the logarithm, and the Poisson side \eqref{eq:tv}.
+\end{remark}
+
+\subsection*{Method}
+Two facts make the one-dimensional case accessible. The energy is the $L^2$ norm of the discrepancy, $F=\int_0^N D^2$ (Lemma~\ref{lem:field}), so the count discrepancy of a window is a difference of two values of $D$. And the free energy can be bounded from above by a trial measure that fixes the discrepancy at the ends of blocks of length about $m$ and lets the points be uniform in each block (Proposition~\ref{prop:free}). This gives $H(P\,|\,B)\le CN/m$ and $\E_PF\le CNm$, with no logarithm. The first bound is turned into \eqref{eq:tv} by restricting to the bulk, comparing with a Poisson process and using superadditivity of relative entropy over disjoint windows (Section~\ref{sec:windows}); the second gives \eqref{eq:var} directly.
+
+\section{The energy is the squared discrepancy}
+
+\begin{lemma}\label{lem:field}
+For every configuration, $F=\int_0^N D(t)^2\,dt$.
+\end{lemma}
+
+The identity is classical: written in the ordered positions it is Kunz's formula \cite[(5)]{Kun74} (see also \cite[\S VI.A]{Lew22}), and $D$ is the electric field through which Aizenman and Martin \cite{AM80} formulate the model. We include the short proof.
+
+\begin{proof}
+Let $h=g*\nu$, that is $h(x)=-\int|x-y|\,d\nu(y)$. Since $g(0)=0$, the diagonal does not contribute and $F=\frac12\int h\,d\nu$. The function $h$ is continuous and piecewise linear, with
+\[
+h'(x)=-\int\operatorname{sign}(x-y)\,d\nu(y)=-\big(\nu((-\infty,x))-\nu((x,\infty))\big)=-2D(x)
+\]
+for almost every $x$, because $\nu(\R)=0$; here $D$ is extended by $0$ outside $[0,N]$, so $h'=0$ there. Since $D$ has bounded variation and vanishes at both ends,
+\[
+\int h\,d\nu=\int h\,dD=-\int D\,dh=-\int_0^N D(x)h'(x)\,dx=2\int_0^N D(x)^2\,dx. \qedhere
+\]
+\end{proof}
+
+In particular $F\ge0$, and $C_t-R=D(t+R)-D(t)$ for $0\le t\le N-R$.
+
+\section{A free-energy bound without logarithm}
+
+\begin{proposition}\label{prop:free}
+Let $0<\beta\le1/16$, $m=\lceil\beta^{-1/2}\rceil$ and $N\ge m$. Then $-\log Z\le 11.2\,N/m$, and consequently
+\[
+H(P\,|\,B)\le 11.2\,\frac Nm,\qquad \E_P F\le 11.2\,Nm.
+\]
+\end{proposition}
+
+\begin{proof}
+Note that $m\ge4$ and $\beta^{-1/2}\le m\le2\beta^{-1/2}$, so $\beta\le 4/m^2$ and $1/\beta\le m^2$.
+
+\emph{Blocks.} Let $b=\lfloor N/m\rfloor\ge1$ and split $[0,N]$ into consecutive intervals $J_1,\dots,J_b$ of integer lengths $\ell_1,\dots,\ell_b\in[m,2m]$ (the remainder $N-bm<m$ is distributed among them). Let $a_j$ be the left end of $J_j$. Let $w=\lfloor\sqrt m/4\rfloor$, so that $2w+1\ge\sqrt m/4$ and $2w\le\sqrt m/2$.
+
+\emph{Trial measure.} Let $S_1,\dots,S_{b-1}$ be independent and uniform on $\{-w,\dots,w\}$, and put $S_0=S_b=0$. Given $S$, put $n_j=\ell_j+S_j-S_{j-1}$ points in $J_j$, independent and uniform there, and give the $N$ points a uniformly random labelling. Then $n_j\ge m-2w>0$ and $\sum_jn_j=N$. Call the resulting law $T$.
+
+\emph{Relative entropy of $T$.} Under both $T$ and $B$, conditionally on the vector of block counts $(n_j)$ the points are independent and uniform in their blocks with uniformly random labels. Hence $dT/dB$ is the ratio of the laws of the count vector. The map $S\mapsto(n_j)$ is injective, since $S_j=\sum_{k\le j}(n_k-\ell_k)$, so $T$ gives mass $(2w+1)^{-(b-1)}$ to each count vector it charges. Under $B$ the count vector is multinomial, and
+\[
+B\big((n_j)\big)=\frac{N!}{\prod_j n_j!}\prod_j\Big(\frac{\ell_j}N\Big)^{n_j}=\frac{\prod_j p_{\ell_j}(n_j)}{p_N(N)},\qquad p_a(k)=e^{-a}\frac{a^k}{k!}.
+\]
+We use Stirling's bounds $\sqrt{2\pi k}(k/e)^k\le k!\le e\sqrt k(k/e)^k$. First, $p_N(N)\le(2\pi N)^{-1/2}$. Second, for $\ell\in[m,2m]$ and $|n-\ell|\le 2w$, using $\log(1+u)\le u$,
+\[
+p_\ell(n)\ge\frac{1}{e\sqrt n}\exp\Big(-\big(\ell-n+n\log\tfrac n\ell\big)\Big)\ge\frac{1}{e\sqrt n}\exp\Big(-\frac{(n-\ell)^2}{\ell}\Big)\ge\frac{e^{-5/4}}{\sqrt{3m}},
+\]
+since $(n-\ell)^2/\ell\le(\sqrt m/2)^2/m=1/4$ and $n\le 3m$. Therefore, on the support of $T$,
+\begin{align*}
+\log\frac{dT}{dB}&=-(b-1)\log(2w+1)+\log p_N(N)-\sum_{j=1}^b\log p_{\ell_j}(n_j)\\
+&\le -(b-1)\log\frac{\sqrt m}{4}-\frac12\log N+b\log\bigl(e^{5/4}\sqrt{3m}\bigr)\\
+&=\Bigl(\log4+\frac54+\frac12\log3\Bigr)b+\frac12\log\frac mN-\log4\le 3.19\,b,
+\end{align*}
+using $N\ge m$. Hence $H(T\,|\,B)\le 3.19\,b\le 3.19\,N/m$.
+
+\emph{Energy of $T$.} Fix $j$ and $u\in[0,1]$, and let $t=a_j+u\ell_j$. Conditionally on $S$, the number of points in $[a_j,t]$ is binomial with parameters $n_j$ and $u$, and $D(t)=S_{j-1}+\#([a_j,t])-u\ell_j$. So the conditional mean of $D(t)$ is $(1-u)S_{j-1}+uS_j$, of absolute value at most $w$, and its conditional variance is $n_ju(1-u)\le n_j/4\le m$. Thus $\E_T D(t)^2\le w^2+m\le 2m$, and by Lemma~\ref{lem:field}
+\[
+\E_T F=\sum_{j=1}^b\int_{J_j}\E_T D(t)^2\,dt\le\sum_{j=1}^b\ell_j\cdot 2m=2Nm.
+\]
+
+\emph{Conclusion.} By the Gibbs variational principle,
+\[
+-\log Z=\inf_Q\big(H(Q\,|\,B)+\beta\E_QF\big)\le H(T\,|\,B)+\beta\E_TF\le 3.19\,\frac Nm+\frac4{m^2}\cdot2Nm\le 11.2\,\frac Nm.
+\]
+On the other hand $H(P\,|\,B)=\E_P\log\frac{dP}{dB}=-\beta\E_PF-\log Z$. Both $H(P\,|\,B)$ and $\beta\E_PF$ are nonnegative, so each is at most $11.2\,N/m$, and $\E_PF\le 11.2\,N/(m\beta)\le 11.2\,Nm$.
+\end{proof}
+
+\section{Windows}\label{sec:windows}
+
+\begin{proof}[Proof of \eqref{eq:var}]
+For $t\in[N/4,N/2]$ we have $t+R\le 3N/4\le N$, and $(C_t-R)^2=(D(t+R)-D(t))^2\le2D(t+R)^2+2D(t)^2$. Therefore
+\[
+\langle\E_P(C_t-R)^2\rangle\le\frac4N\cdot2\Big(\int_{N/4}^{N/2}\E_PD(t+R)^2\,dt+\int_{N/4}^{N/2}\E_PD(t)^2\,dt\Big)\le\frac{16}{N}\,\E_PF\le 180\,m,
+\]
+by Lemma~\ref{lem:field} and Proposition~\ref{prop:free}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:tv}]
+Let $A=[N/4,3N/4]$, let $\Pi$ be the law of a Poisson process of intensity one on $[0,N]$, and write $P_A,B_A,\Pi_A$ for the laws of the configuration restricted to $A$. Conditioning $\Pi$ on having $N$ points gives $B$ (forgetting labels). Since $\Pi$ restricted to $A$ and to $[0,N]\setminus A$ are independent, for a configuration $\xi$ in $A$ with $k$ points
+\[
+\frac{dB_A}{d\Pi_A}(\xi)=\frac{p_{N/2}(N-k)}{p_N(N)}\le C,
+\]
+because every atom of a Poisson law with mean $N/2\ge2$ is at most $C/\sqrt N$ and $p_N(N)\ge 1/(e\sqrt N)$. Factorising the density $dP_A/d\Pi_A=(dP_A/dB_A)(dB_A/d\Pi_A)$ and using the data processing inequality for the restriction map,
+\[
+H(P_A\,|\,\Pi_A)=H(P_A\,|\,B_A)+\E_{P_A}\log\frac{dB_A}{d\Pi_A}\le H(P\,|\,B)+\log C\le C\frac Nm+C.
+\]
+Fix $s\in[0,R)$ and let $t_k=s+kR$ for the integers $k$ with $t_k\in[N/4,N/2]$. The windows $I_{t_k}$ are disjoint and contained in $A$, because $R\le N/4$. Under $\Pi_A$ the restrictions to these windows and to the rest of $A$ are independent, and the relative entropy with respect to a product measure is at least the sum of the relative entropies of the marginals. Hence
+\[
+\sum_kH(P_{I_{t_k}}\,|\,\Pi_{t_k})\le H(P_A\,|\,\Pi_A).
+\]
+As $s$ runs over $[0,R)$ and $k$ over the admissible integers, $t_k$ covers $[N/4,N/2]$ exactly once, so integrating in $s$ gives
+\[
+\int_{N/4}^{N/2}H(P_{I_t}\,|\,\Pi_t)\,dt\le R\Big(C\frac Nm+C\Big).
+\]
+Pinsker's inequality $\dtv^2\le H/2$ then gives $\langle\dtv(P_{I_t},\Pi_t)^2\rangle\le\frac4N\cdot\frac R2\big(C\frac Nm+C\big)\le CR\big(\frac1m+\frac1N\big)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dichotomy}]
+(1) By the Cauchy--Schwarz inequality and \eqref{eq:tv}, $\langle\dtv\rangle\le\langle\dtv^2\rangle^{1/2}\le C(R/m+R/N)^{1/2}\le C(R/m)^{1/2}$, since $m\le N$.
+
+(2) Let $\delta=(m/R)^{1/4}\le1$ and let $K=\{k\in\Z:|k-R|\le\delta\sqrt R\}$. By Chebyshev's inequality and \eqref{eq:var},
+\[
+\langle P(C_t\notin K)\rangle\le\frac{\langle\E_P(C_t-R)^2\rangle}{\delta^2R}\le C\frac{m}{\delta^2R}=C\Big(\frac mR\Big)^{1/2}.
+\]
+Every atom of $\Pois(R)$ is at most $C/\sqrt R$ and $K$ has at most $2\delta\sqrt R+1$ points, so $\Pois(R)(K)\le C(\delta+R^{-1/2})\le C(m/R)^{1/4}$, using $R^{-1/2}\le(m/R)^{1/2}$. Since $\dtv(\mathcal L_P(C_t),\Pois(R))\ge P(C_t\in K)-\Pois(R)(K)$, averaging gives the claim.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Fixed origins.} Do \eqref{eq:var} and \eqref{eq:tv} hold for each origin $t$ at distance at least a constant times $m$ from the ends of $[0,N]$, rather than on average over $t$? The proof averages at two places: \eqref{eq:var} integrates $\E_PD(t)^2$ against $dt$ and uses only the total $\E_PF$, and \eqref{eq:tv} spreads the global relative entropy over a grid of windows. A fixed-origin bound needs a pointwise estimate such as $\E_Pe^{aD(t)^2/m}\le C$, for which the natural route is the transfer operator of the model \cite{Kun74} and a spectral gap uniform in $\beta$, with constants that survive the limit $\beta\to0$.
+\item \emph{The crossover.} For $R=r\beta^{-1/2}$ with $r>0$ fixed, the bounds above say only that $\E(C_t-R)^2/m$ stays bounded. A Debye--H\"uckel computation suggests that $D(t\beta^{-1/2})\beta^{1/4}$ converges to a stationary Ornstein--Uhlenbeck process with variance $1/(2\sqrt2)$, which would give $\E(C_t-R)^2/R\to(1-e^{-\sqrt2r})/(\sqrt2r)$. Proving this requires the limit of the rescaled transfer kernel, a Poisson bridge tilted by $\exp(-\beta\int X^2)$, to the heat kernel of $-\frac12\partial_x^2+x^2$, in a norm strong enough to control its powers; the averaged argument here gives no access to the law of $D$.
+\item \emph{The local law below $\rho_\beta$.} Does the local law \cite[(8.0.1)]{Ser24} hold in this model for all boxes of size $R\ge1$ in the bulk, with the truncated energy of \cite[(7.1.23)--(7.1.24)]{Ser24}? Proposition~\ref{prop:free} gives the right global size $N/m$, but the local law is a statement about exponential moments of the energy of one box, which again needs a fixed-origin estimate as in Problem~1.
+\item \emph{Other backgrounds.} The trial measure uses that the background is uniform, so that the blocks can have equal expected counts and integer lengths. For a smooth background density bounded above and below the same construction should work with blocks of equal background mass; for backgrounds that vanish at a point, the block length must shrink with the local density, and it is not clear what replaces $m$.
+\item \emph{Higher dimension.} In $d\ge2$ the minimal scale of \cite{AS21,Ser24} is $\beta^{-1/2}$ up to logarithmic factors, and the Poisson side below it, uniformly in $\beta$, is open; Poisson limits are known in $d=2$ in particular temperature regimes \cite{Tho25,PPT25} and, for general interactions, when $\beta N$ converges \cite{Lam21}. Lemma~\ref{lem:field} has no analogue there: the energy is the Dirichlet energy of the potential, not the $L^2$ norm of a count discrepancy, so the counts in a window are not controlled by the energy in the same direct way, and the trial-measure argument would have to control the field rather than a single function $D$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or computer code are used in the proofs. The source of this paper is in the repository \url{https://github.com/yspennstate/jellium-1d-debye-length-counts}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI in mathematical research. Theorem~\ref{thm:main}, Proposition~\ref{prop:free} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents, in separate sessions, checked these proofs line by line and recomputed the constants numerically, and an agent running Anthropic's Claude wrote the text, including the proof of Corollary~\ref{cor:dichotomy} and the list of open problems. No proof assistant was used. The model, the minimal scale, the Debye-length heuristic and the conjecture discussed here are from Serfaty's lectures~\cite{Ser24} and Armstrong and Serfaty~\cite{AS21}; the identity of Lemma~\ref{lem:field} is Kunz's~\cite{Kun74}; the exact results on the one-dimensional jellium at fixed temperature are due to Baxter~\cite{Bax63}, Kunz~\cite{Kun74}, Lenard~\cite{Len63} and Aizenman and Martin~\cite{AM80}, and the high-temperature Poisson limit to Lambert~\cite{Lam21}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AGL01} M.~Aizenman, S.~Goldstein and J.~L.~Lebowitz, Bounded fluctuations and translation symmetry breaking in one-dimensional particle systems, \emph{J. Stat. Phys.} \textbf{103} (2001), 601--618.
+
+\bibitem{AM80} M.~Aizenman and P.~A.~Martin, Structure of Gibbs states of one dimensional Coulomb systems, \emph{Comm. Math. Phys.} \textbf{78} (1980), 99--116.
+
+\bibitem{AS21} S.~Armstrong and S.~Serfaty, Local laws and rigidity for Coulomb gases at any temperature, \emph{Ann. Probab.} \textbf{49} (2021), 46--121, doi:10.1214/20-AOP1445; arXiv:1906.09848.
+
+\bibitem{Bax63} R.~J.~Baxter, Statistical mechanics of a one-dimensional Coulomb system with a uniform charge background, \emph{Proc. Cambridge Philos. Soc.} \textbf{59} (1963), 779--787, doi:10.1017/S0305004100003790.
+
+\bibitem{CGJ22} D.~Chafa\"i, D.~Garc\'ia-Zelada and P.~Jung, At the edge of a one-dimensional jellium, \emph{Bernoulli} \textbf{28} (2022), 1784--1809; arXiv:2012.04633.
+
+\bibitem{FMS22} A.~Flack, S.~N.~Majumdar and G.~Schehr, Gap probability and full counting statistics in the one-dimensional one-component plasma, \emph{J. Stat. Mech.} (2022), 053211; arXiv:2202.12118.
+
+\bibitem{Kun74} H.~Kunz, The one-dimensional classical electron gas, \emph{Ann. Physics} \textbf{85} (1974), 303--335.
+
+\bibitem{Lam21} G.~Lambert, Poisson statistics for Gibbs measures at high temperature, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{57} (2021), 326--350; arXiv:1912.10261.
+
+\bibitem{Len63} A.~Lenard, Exact statistical mechanics of a one-dimensional system with Coulomb forces. III. Statistics of the electric field, \emph{J. Math. Phys.} \textbf{4} (1963), 533--543, doi:10.1063/1.1703988.
+
+\bibitem{Lew22} M.~Lewin, Coulomb and Riesz gases: the known and the unknown, \emph{J. Math. Phys.} \textbf{63} (2022), 061101; arXiv:2202.09240.
+
+\bibitem{PPT25} D.~Padilla-Garza, L.~Peilen and E.~Thoma, Poisson statistics for Coulomb gases at intermediate temperature regimes, arXiv:2507.08198 (2025).
+
+\bibitem{Ser24} S.~Serfaty, Lectures on Coulomb and Riesz gases, arXiv:2407.21194 (2024).
+
+\bibitem{Tho25} E.~Thoma, A maximum principle for the Coulomb gas: microscopic density bounds, confinement estimates, and high temperature limits, arXiv:2501.02733 (2025).
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
